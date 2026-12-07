@@ -25,7 +25,7 @@ const ChattingArea = () => {
       {/* Main area — chat when a conversation is open, greeting otherwise.
           On mobile only one panel shows at a time */}
       <main className={`${chatOpen ? 'flex' : 'hidden md:flex'} flex-1 min-w-0 h-full`}>
-        {chatOpen ? <ChatBox /> : <Greeeting />}
+        {chatOpen ? <ChatBox /> : <Greeating />}
       </main>
     </div>
   )
