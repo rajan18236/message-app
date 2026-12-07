@@ -25,7 +25,7 @@ const FriendsList = () => {
       onClick={() => startChating(u._id)}
     >
       <div className='relative shrink-0'>
-        <div className={`w-11 h-11 rounded-full flex items-center justify-center text-white font-semibold text-sm ${isOnline(u._id) ? 'bg-gradient-to-br from-green-400 to-emerald-600' : 'bg-gradient-to-br from-blue-400 to-indigo-600'}`}>
+        <div className={`w-11 h-11 rounded-full flex items-center justify-center text-white font-semibold text-sm ${isOnline(u._id) ? 'bg-linear-to-br from-green-400 to-emerald-600' : 'bg-linear-to-br from-blue-400 to-indigo-600'}`}>
           {getInitials(u.fullName)}
         </div>
         {isOnline(u._id) && <span className='absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full ring-2 ring-white'></span>}
@@ -59,7 +59,7 @@ const FriendsList = () => {
 
       {/* Logged-in user card */}
       <div className='flex items-center gap-3 px-4 py-2 mx-2 rounded-xl bg-gray-50'>
-        <div className='w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold shrink-0'>
+        <div className='w-9 h-9 rounded-full bg-linear-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold shrink-0'>
           {getInitials(user?.fullName)}
         </div>
         <div className='min-w-0'>

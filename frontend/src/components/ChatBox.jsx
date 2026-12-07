@@ -49,7 +49,7 @@ const ChatBox = () => {
         }} className='cursor-pointer text-gray-600 hover:text-blue-500 transition-colors shrink-0' />
 
         <div className='relative shrink-0'>
-          <div className='w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-sm'>
+          <div className='w-10 h-10 rounded-full bg-linear-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-sm'>
             {getInitials(anotherUser.fullName)}
           </div>
           {isOnline && <span className='absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full ring-2 ring-white'></span>}
@@ -85,7 +85,7 @@ const ChatBox = () => {
 
                 <div className={`flex ${sent ? 'justify-end' : 'justify-start'}`}>
                   <div className={`max-w-[75%] sm:max-w-[65%] md:max-w-[55%] px-4 py-2 rounded-2xl shadow-sm ${sent ? 'bg-blue-500 text-white rounded-br-md' : 'bg-white text-gray-800 rounded-bl-md'}`}>
-                    <p className='text-sm md:text-[15px] leading-snug break-words whitespace-pre-wrap'>{message.textMessage}</p>
+                    <p className='text-sm md:text-[15px] leading-snug wrap-break-word whitespace-pre-wrap'>{message.textMessage}</p>
                     <span className={`text-[10px] mt-1 block text-right ${sent ? 'text-blue-100' : 'text-gray-400'}`}>
                       {messageDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
