@@ -2,13 +2,12 @@ import React, { useContext } from 'react'
 import { userAuthContext } from '../context/AuthContext';
 
 const LogoutBtn = () => {
-    const{logoutUser} = useContext(userAuthContext);
+    const { logoutUser } = useContext(userAuthContext);
   return (
-    <div>
-        <button  onClick={logoutUser}
-      className="px-4 py-2 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 cursor-pointer transition duration-200 shadow-sm" >
+    <button onClick={logoutUser}
+      className="px-3 py-1.5 bg-red-50 text-red-600 text-xs font-semibold rounded-full border border-red-200 hover:bg-red-100 cursor-pointer transition-colors shrink-0" >
       Log Out
-    </button></div>
+    </button>
   )
 }
 

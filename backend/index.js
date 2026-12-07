@@ -2,7 +2,7 @@
 const UserRoute = require("./routes/UserRoute")
 const AuthRoute = require("./routes/AuthRoute")
 const MessageRoute = require("./routes/MessageRoute")
-const database = require("./Config/Database.config")
+const {database} = require("./Config/Database.config")
 const dns = require("dns");
 const cookieParser = require('cookie-parser')
 const cors = require('cors');
@@ -34,8 +34,9 @@ app.use("/api/message", MessageRoute)
 app.get("/{*any}", (req, res) => {
     res.sendFile(path.join(__dirname, "../frontend/dist/index.html"));
 })
-database()
 
+
+database()
 server.listen(PORT, () => {
     console.log("Server running  on port :", PORT);
 

@@ -1,8 +1,8 @@
 const mongoose = require("mongoose")
 require("dotenv").config()
 
-const database = () => {
-    mongoose.connect(process.env.DATABASE_URL).then(() => {
+module.exports.database = () => {
+    mongoose.connect(`${process.env.DATABASE_URL}`).then(() => {
         console.log("Successfully connect to database");
 
     }).catch((err) => {
@@ -10,5 +10,3 @@ const database = () => {
         process.exit(1)
     })
 }
-
-module.exports = database
