@@ -81,7 +81,7 @@ const FriendsList = () => {
             value={userName}
             onChange={(e) => {
               setUserName(e.target.value)
-              // searchingUser()
+              searchingUser()
             }}
             onKeyDown={(e) => { if (e.key === 'Enter') searchingUser() }}
           />

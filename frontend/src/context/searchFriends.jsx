@@ -23,28 +23,29 @@ const SearchFriendsContext = ({ children }) => {
         try {
             const res = await axios.get(`https://chat-app-0my2.onrender.com/api/search/chatedWith`, { withCredentials: true })
             const result = res.data;
-            setFriends(result)
+            setFriends(Array.isArray(result) ? result : [])
         } catch (error) {
             console.log(error.message);
         }
     }
 
     const searchingUser = async () => { // Search Other friends 
+        const query = userName.trim()
+        if (!query) return // empty input would hit the catch-all route and return HTML
         try {
-            const res = await axios.get(`https://chat-app-0my2.onrender.com/api/search/name/${userName}`, { withCredentials: true })
+            const res = await axios.get(`https://chat-app-0my2.onrender.com/api/search/name/${encodeURIComponent(query)}`, { withCredentials: true })
             const result = res.data;
-            // console.log(result);
-            setSearchFriends(result)
+            setSearchFriends(Array.isArray(result) ? result : [])
         } catch (error) {
             console.log(error.message);
+            setSearchFriends([])
         }
     }
-
     const startChating = async (receiverId) => { // Fetching conversation between LoggedIn person and receiverId (another person id)
         try {
             const res = await axios.get(`https://chat-app-0my2.onrender.com/api/search/startingChating/${receiverId}`, { withCredentials: true })
             const result = res.data;
-            setUserMessages(result.messages)
+            setUserMessages(Array.isArray(result.messages) ? result.messages : [])
             setAnotherUser(result.AnotherUser)
             // Mark this conversation as active so incoming notifications
             // don't increment the unread badge while it's open

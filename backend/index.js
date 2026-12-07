@@ -31,6 +31,11 @@ app.use("/api/search", UserRoute)
 app.use("/api/user", AuthRoute)
 app.use("/api/message", MessageRoute)
 
+// API 404 — never let the SPA catch-all swallow bad API paths
+app.use("/api", (req, res) => {
+    res.status(404).json({ success: false, message: "API route not found" })
+})
+
 app.get("/{*any}", (req, res) => {
     res.sendFile(path.join(__dirname, "../frontend/dist/index.html"));
 })
