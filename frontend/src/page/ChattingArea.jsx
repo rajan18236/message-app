@@ -15,10 +15,10 @@ const ChattingArea = () => {
   }, []);
 
   return (
-    <div className='flex h-[100dvh] overflow-hidden bg-[#eef2f6]'>
+    <div className='flex h-dvh overflow-hidden bg-[#eef2f6]'>
       {/* Sidebar — full width on mobile when no chat is open,
           fixed column on desktop */}
-      <aside className={`${chatOpen ? 'hidden md:flex' : 'flex'} w-full md:w-[330px] md:shrink-0 h-full min-h-0 flex-col md:border-r md:border-gray-200`}>
+      <aside className={`${chatOpen ? 'hidden md:flex' : 'flex'} w-full md:w-82.5 md:shrink-0 h-full min-h-0 flex-col md:border-r md:border-gray-200`}>
         <FriendsList />
       </aside>
 
