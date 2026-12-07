@@ -13,7 +13,7 @@ const FriendsList = () => {
   const { user } = useContext(userAuthContext)
 
   const isOnline = (userId) => onlineUsers?.includes(userId)
-  const getInitials = (name) => (name || '?').trim().split(' ').map((w) => w[0]).join('').toUpperCase().slice(0, 2)
+  // const getInitials = (name) => (name || '?').trim().split(' ').map((w) => w[0]).join('').toUpperCase().slice(0, 2)
 
   // Show search results while typing, otherwise the chat history
   const listToShow = userName.length > 0 ? (searchFriends || []) : (friends || [])
@@ -60,7 +60,7 @@ const FriendsList = () => {
       {/* Logged-in user card */}
       <div className='flex items-center gap-3 px-4 py-2 mx-2 rounded-xl bg-gray-50'>
         <div className='w-9 h-9 rounded-full bg-linear-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold shrink-0'>
-          {getInitials(user?.fullName)}
+          {/* {getInitials(user?.fullName)} */}
         </div>
         <div className='min-w-0'>
           <p className='text-sm font-semibold text-gray-800 truncate'>{user?.fullName}</p>
